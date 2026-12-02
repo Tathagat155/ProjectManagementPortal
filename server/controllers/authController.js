@@ -48,10 +48,10 @@ export const login=asyncHandler(async(req,res,next)=>{
 export const logout=asyncHandler(async(req,res,next)=>{
     res.status(200)
     .cookie("token","",{
-        expires:new Date(
-            Date.now()
-        ),
-        httpOnly:true,
+        expires:new Date(0),
+        httpOnly: true,
+            secure: true,
+            sameSite: "none",
     })
     .json({
         success:true,
